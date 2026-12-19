@@ -47,7 +47,7 @@ pub fn output_roots(summaries: &[RootSummary], opts: &OutputOptions) -> Result<(
     with_output(opts, |out| match opts.format {
         OutputFormat::Console => print_console_roots(summaries, &opts.styler, out),
         OutputFormat::Csv => print_csv_roots(summaries, out),
-        OutputFormat::Html => print_html_roots(summaries, out),
+        OutputFormat::Html => print_html_roots(summaries, opts, out),
     })
 }
 
@@ -56,7 +56,7 @@ pub fn output_entries(entries: &[Entry], opts: &OutputOptions) -> Result<(), Str
     with_output(opts, |out| match opts.format {
         OutputFormat::Console => print_console_entries(entries, &opts.styler, opts.full_hash, out),
         OutputFormat::Csv => print_csv_entries(entries, out),
-        OutputFormat::Html => print_html_entries(entries, exporter.as_mut(), out),
+        OutputFormat::Html => print_html_entries(entries, opts, exporter.as_mut(), out),
     })
 }
 
@@ -67,7 +67,7 @@ pub fn output_duplicates(groups: &[DuplicateGroup], opts: &OutputOptions) -> Res
             print_console_duplicates(groups, &opts.styler, opts.full_hash, out)
         }
         OutputFormat::Csv => print_csv_duplicates(groups, out),
-        OutputFormat::Html => print_html_duplicates(groups, exporter.as_mut(), out),
+        OutputFormat::Html => print_html_duplicates(groups, opts, exporter.as_mut(), out),
     })
 }
 
@@ -76,6 +76,6 @@ pub fn output_unique(entries: &[Entry], opts: &OutputOptions) -> Result<(), Stri
     with_output(opts, |out| match opts.format {
         OutputFormat::Console => print_console_unique(entries, &opts.styler, opts.full_hash, out),
         OutputFormat::Csv => print_csv_unique(entries, out),
-        OutputFormat::Html => print_html_unique(entries, exporter.as_mut(), out),
+        OutputFormat::Html => print_html_unique(entries, opts, exporter.as_mut(), out),
     })
 }
