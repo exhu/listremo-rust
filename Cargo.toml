@@ -1,0 +1,24 @@
+[package]
+name = "listremo"
+version = "0.22.0"
+edition = "2021"
+description = "Catalog and query files across offline storage roots"
+license = "GPL-3.0-or-later"
+
+[lib]
+name = "listremo"
+path = "src/lib.rs"
+
+[[bin]]
+name = "listremo"
+path = "src/bin/listremo.rs"
+
+[[bin]]
+name = "listremo-thumb"
+path = "src/bin/listremo-thumb.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+libc = "0.2"
+rusqlite = "0.32"
+sha2 = "0.10"
